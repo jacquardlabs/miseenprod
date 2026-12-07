@@ -2,8 +2,12 @@
 
 <main class="error-page">
     <div class="container">
-        <h1 class="error-code">{{statusCode}}</h1>
-        <p class="error-message">{{message}}</p>
-        <a class="error-link" href="{{@site.url}}">← Back to home</a>
+        <div class="row">
+            <div class="g">{{statusCode}}</div>
+            <div class="c prose-bg">
+                <h1 class="error-title">Something went wrong on our side.</h1>
+                <p class="error-message">{{message}} Try again in a minute, or <a href="{{@site.url}}">go to the index</a>.</p>
+            </div>
+        </div>
     </div>
 </main>

@@ -1,0 +1,2 @@
+{{!-- Stable entry number: how many posts were published on or before this one. --}}
+{{#get "posts" filter="published_at:<='{{published_at}}'" limit="1" fields="id"}}<span class="num"><span class="sr-only">Entry </span>{{#match pagination.total "<" 10}}00{{else}}{{#match pagination.total "<" 100}}0{{/match}}{{/match}}{{pagination.total}}</span>{{/get}}

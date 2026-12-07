@@ -5,58 +5,61 @@
         <h1 class="sr-only">{{@site.title}}</h1>
 
         {{#unless pagination.prev}}
-            {{!-- Page 1 only: the bullet key + the newest entry as Signal --}}
-            <div class="key">
-                <span class="k-title" id="key-title">Key</span>
-                <ul class="k-list" aria-labelledby="key-title">
-                    <li class="k-item"><span class="glyph g-signal" aria-hidden="true">&#9733;</span> signal</li>
-                    <li class="k-item"><span class="glyph g-note" aria-hidden="true">&bull;</span> note</li>
-                    <li class="k-item"><span class="glyph g-thread" aria-hidden="true">&rarr;</span> threaded</li>
-                </ul>
-            </div>
+            {{#if @site.description}}
+                <div class="row intro">
+                    <div class="g"></div>
+                    <div class="c prose-bg"><p class="site-desc">{{@site.description}}</p></div>
+                </div>
+            {{/if}}
 
-            {{#foreach posts}}
-                {{#if @first}}{{> signal pageno=@number}}{{/if}}
+            {{#foreach posts limit="1"}}
+                {{> signal}}
             {{/foreach}}
         {{/unless}}
 
-        <section class="index">
-            <div class="index-title">
-                <h2 class="lbl">Index</h2>
-                <span class="count">{{plural pagination.total empty="No entries yet" singular="1 entry" plural="% entries"}}</span>
+        <section class="index" aria-labelledby="index-title">
+            <div class="row index-head">
+                <div class="g">{{plural pagination.total empty="no entries yet" singular="1 entry" plural="% entries"}}</div>
+                <div class="c">
+                    <h2 id="index-title">Index</h2>
+                    {{!-- The key doubles as the filters. --}}
+                    <ul class="key" aria-label="Key">
+                        <li><a href="{{@site.url}}/signals/"><span class="bullet b-signal" aria-hidden="true">&#9733;</span> signals</a></li>
+                        <li><span class="bullet b-note" aria-hidden="true">&bull;</span> notes</li>
+                        <li><a href="{{@site.url}}/threads/"><span class="bullet b-thread" aria-hidden="true">&rarr;</span> threads</a></li>
+                    </ul>
+                </div>
             </div>
 
             {{#foreach posts}}
                 {{#if @first}}
-                    {{!-- page 1: newest already shown as Signal; on later pages, list it --}}
-                    {{#if ../pagination.prev}}{{> post-card pageno=@number}}{{/if}}
+                    {{!-- page 1: the newest entry is already shown above --}}
+                    {{#if ../pagination.prev}}{{> post-card}}{{/if}}
                 {{else}}
-                    {{> post-card pageno=@number}}
+                    {{> post-card}}
                 {{/if}}
             {{/foreach}}
         </section>
 
-        {{!-- In the margins — quick logs tagged #margin. Invisible until used. --}}
+        {{!-- In the margins: quick logs tagged #margin. Absent until used. --}}
         {{#unless pagination.prev}}
             {{#get "posts" filter="tag:hash-margin" limit="4" as |margins|}}
                 {{#if margins}}
-                    <section class="margins">
-                        <div class="m-head">
-                            <h2 class="lbl">In the margins</h2>
-                            <span class="sub">quick logs — not everything becomes an essay</span>
-                        </div>
-                        <div class="jots">
-                            {{#foreach margins}}
-                                <a class="jot" href="{{url}}">
-                                    <span class="bullet" aria-hidden="true">&bull;</span>
-                                    <span class="jt">{{title}}</span>
-                                </a>
-                            {{/foreach}}
+                    <section class="row margins" aria-labelledby="margins-title">
+                        <div class="g">quick logs</div>
+                        <div class="c">
+                            <h2 id="margins-title">In the margins</h2>
+                            <ul class="jots">
+                                {{#foreach margins}}
+                                    <li><a class="jot" href="{{url}}">{{title}}</a></li>
+                                {{/foreach}}
+                            </ul>
                         </div>
                     </section>
                 {{/if}}
             {{/get}}
         {{/unless}}
+
         {{pagination}}
     </div>
 </main>

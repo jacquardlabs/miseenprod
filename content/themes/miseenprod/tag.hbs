@@ -3,23 +3,46 @@
 <main>
     <div class="container">
         {{#tag}}
-            <header class="tag-header">
-                <h1 class="tag-header-name">{{name}}</h1>
-                {{#if description}}
-                    <p class="tag-header-description">{{description}}</p>
-                {{/if}}
-                <p class="tag-header-count">
-                    {{plural ../pagination.total empty="No entries" singular="1 entry" plural="% entries"}}
-                </p>
-            </header>
+        <header class="row list-header">
+            <div class="g">{{plural ../pagination.total empty="no entries" singular="1 entry" plural="% entries"}}</div>
+            <div class="c prose-bg">
+                <h1 class="list-title">{{name}}</h1>
+                {{#if description}}<p class="list-desc">{{description}}</p>{{/if}}
+            </div>
+        </header>
+
+        {{!-- A thread reads oldest first. --}}
+        {{#get "posts" filter="tag:hash-thread+primary_tag:{{slug}}" include="tags" order="published_at asc" limit="100" as |thread|}}
+            {{#if thread}}
+                <section class="thread-path" aria-labelledby="thread-title">
+                    <div class="row list-section">
+                        <div class="g"><span class="bullet b-thread" aria-hidden="true">&rarr;</span></div>
+                        <div class="c"><h2 class="list-section-title" id="thread-title">The thread, in reading order</h2></div>
+                    </div>
+                    {{#foreach thread}}
+                        {{> post-card start=@first}}
+                    {{/foreach}}
+                </section>
+                <div class="row list-section">
+                    <div class="g"></div>
+                    <div class="c"><p class="list-section-title">Everything tagged {{../name}}, newest first</p></div>
+                </div>
+            {{/if}}
+        {{/get}}
         {{/tag}}
 
         <section class="index">
             <h2 class="sr-only">Entries</h2>
             {{#foreach posts}}
-                {{> post-card pageno=@number}}
+                {{> post-card}}
+            {{else}}
+                <div class="row">
+                    <div class="g"></div>
+                    <div class="c prose-bg"><p class="list-desc">Nothing here yet. <a href="{{@site.url}}">Go to the index</a>.</p></div>
+                </div>
             {{/foreach}}
         </section>
+
         {{pagination}}
     </div>
 </main>

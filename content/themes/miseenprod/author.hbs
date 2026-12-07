@@ -3,20 +3,27 @@
 <main>
     <div class="container">
         {{#author}}
-            <header class="author-header">
-                <h1 class="author-header-name">{{name}}</h1>
-                {{#if bio}}
-                    <p class="author-header-bio">{{bio}}</p>
-                {{/if}}
-            </header>
+        <header class="row list-header">
+            <div class="g">{{plural ../pagination.total empty="no entries" singular="1 entry" plural="% entries"}}</div>
+            <div class="c prose-bg">
+                <h1 class="list-title">{{name}}</h1>
+                {{#if bio}}<p class="list-desc">{{bio}}</p>{{/if}}
+            </div>
+        </header>
         {{/author}}
 
         <section class="index">
             <h2 class="sr-only">Entries</h2>
             {{#foreach posts}}
-                {{> post-card pageno=@number}}
+                {{> post-card}}
+            {{else}}
+                <div class="row">
+                    <div class="g"></div>
+                    <div class="c prose-bg"><p class="list-desc">Nothing here yet. <a href="{{@site.url}}">Go to the index</a>.</p></div>
+                </div>
             {{/foreach}}
         </section>
+
         {{pagination}}
     </div>
 </main>

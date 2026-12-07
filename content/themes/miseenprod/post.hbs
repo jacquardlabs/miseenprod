@@ -3,56 +3,93 @@
 {{#post}}
 <main class="article">
     <div class="container">
-        <header class="article-header">
-            <div class="article-flag">
-                {{#if featured}}
-                    <span class="glyph g-signal" aria-hidden="true">&#9733;</span><span class="sr-only">Signal: </span>
-                {{else}}
-                    <span class="glyph g-note" aria-hidden="true">&bull;</span>
-                {{/if}}
-                {{#primary_tag}}<a href="{{url}}">{{name}}</a>{{else}}Entry{{/primary_tag}}
+        <header class="row article-header">
+            <div class="g">
+                {{> entry-number}}{{#if featured}} <span class="bullet b-signal" aria-hidden="true">&#9733;</span><span class="sr-only">Signal</span>{{/if}}<br>
+                <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMM D, YYYY"}}</time><br>
+                {{reading_time minute="1 min" minutes="% min"}}
             </div>
-
-            <h1 class="article-title">{{title}}</h1>
-
-            <div class="article-meta">
-                <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMMM D, YYYY"}}</time>
-                {{#if reading_time}}
-                    <span>&middot;</span>
-                    <span>{{reading_time minute="1 min read" minutes="% min read"}}</span>
-                {{/if}}
+            <div class="c">
+                {{> thread-line link=true}}
+                <h1 class="article-title">{{title}}</h1>
             </div>
         </header>
 
-        <section class="article-content">
-            {{content}}
-        </section>
-
-        {{#if tags}}
-            <div class="article-tags">
-                {{tags separator=", " autolink="true"}}
+        {{#if feature_image}}
+            <div class="row">
+                <div class="g"></div>
+                <figure class="c article-feature-image">
+                    <img
+                        srcset="{{img_url feature_image size="s"}} 300w,
+                                {{img_url feature_image size="m"}} 600w,
+                                {{img_url feature_image size="l"}} 1000w,
+                                {{img_url feature_image size="xl"}} 2000w"
+                        sizes="(max-width: 880px) calc(100vw - 120px), 714px"
+                        src="{{img_url feature_image size="l"}}"
+                        alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}"
+                    >
+                    {{#if feature_image_caption}}<figcaption>{{feature_image_caption}}</figcaption>{{/if}}
+                </figure>
             </div>
         {{/if}}
 
-        {{!-- Threading: previous/next entries connect the log --}}
-        <nav class="post-nav" aria-label="Previous and next entries">
-            {{#prev_post}}
-                <div class="post-nav-item prev">
-                    <span class="post-nav-label">&larr; previous entry</span>
-                    <a class="post-nav-title" href="{{url}}">{{title}}</a>
+        <div class="row article-body">
+            <div class="g"></div>
+            <section class="c prose-bg article-content">
+                {{content}}
+            </section>
+        </div>
+
+        {{#if tags}}
+            <div class="row after first">
+                <div class="g">filed under</div>
+                <div class="c article-tags">{{tags separator=", " autolink="true"}}</div>
+            </div>
+        {{/if}}
+
+        {{#if @site.members_enabled}}{{#unless @member}}
+            <div class="row after{{#unless tags}} first{{/unless}}">
+                <div class="g">next</div>
+                <div class="c">
+                    <form class="subscribe" data-members-form="subscribe">
+                        <label for="subscribe-email">Get the next entry by email.</label>
+                        <input id="subscribe-email" data-members-email type="email" required autocomplete="email" placeholder="you@example.com">
+                        <button type="submit">Subscribe</button>
+                        <p class="msg msg-success mono-line" role="status">Check your inbox to confirm.</p>
+                        <p class="msg msg-error mono-line" role="alert">That didn't go through. Check the address and try again.</p>
+                    </form>
                 </div>
-            {{else}}
-                <div class="post-nav-item prev"></div>
-            {{/prev_post}}
-            {{#next_post}}
-                <div class="post-nav-item next">
-                    <span class="post-nav-label">next entry &rarr;</span>
-                    <a class="post-nav-title" href="{{url}}">{{title}}</a>
+            </div>
+        {{/unless}}{{/if}}
+
+        {{!-- Within the thread: the parts either side of this one. --}}
+        {{#has tag="#thread"}}{{#if primary_tag}}
+            <nav class="row after" aria-label="{{primary_tag.name}} thread">
+                <div class="g"><span class="bullet b-thread" aria-hidden="true">&rarr;</span> thread</div>
+                <div class="c post-links">
+                    {{#get "posts" filter="tag:hash-thread+primary_tag:{{primary_tag.slug}}+published_at:<='{{published_at}}'+id:-{{id}}" order="published_at desc" limit="1" as |earlier|}}
+                        {{#foreach earlier}}<div><p class="mono-line">Earlier in this thread</p><a class="post-link" href="{{url}}">{{title}}</a></div>{{/foreach}}
+                    {{/get}}
+                    {{#get "posts" filter="tag:hash-thread+primary_tag:{{primary_tag.slug}}+published_at:>='{{published_at}}'+id:-{{id}}" order="published_at asc" limit="1" as |later|}}
+                        {{#foreach later}}<div><p class="mono-line">Next in this thread</p><a class="post-link" href="{{url}}">{{title}}</a></div>{{/foreach}}
+                    {{/get}}
+                    <a class="mono-line thread-line" href="{{primary_tag.url}}">Read the whole {{primary_tag.name}} thread in order</a>
                 </div>
-            {{else}}
-                <div class="post-nav-item next"></div>
-            {{/next_post}}
-        </nav>
+            </nav>
+        {{/if}}{{/has}}
+
+        {{#prev_post}}
+            <nav class="row after" aria-label="Previous entry">
+                <div class="g">previous</div>
+                <div class="c"><a class="post-link" href="{{url}}">{{title}}</a></div>
+            </nav>
+        {{/prev_post}}
+        {{#next_post}}
+            <nav class="row after" aria-label="Next entry">
+                <div class="g">next entry</div>
+                <div class="c"><a class="post-link" href="{{url}}">{{title}}</a></div>
+            </nav>
+        {{/next_post}}
     </div>
 </main>
 {{/post}}
