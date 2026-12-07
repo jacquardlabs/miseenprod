@@ -1,26 +1,26 @@
 <a class="entry" href="{{url}}">
-    <div class="gutter">p.{{pageno}}</div>
+    <div class="gutter"><span class="sr-only">Entry </span><span aria-hidden="true">p.</span>{{pageno}}</div>
     <div class="row">
         {{#if featured}}
-            <span class="bullet b-signal" title="signal">&#9733;</span>
+            <span class="bullet b-signal" aria-hidden="true">&#9733;</span>
         {{else}}
-            {{#has tag="hash-thread"}}
-                <span class="bullet b-thread" title="threaded">&rarr;</span>
+            {{#has tag="#thread"}}
+                <span class="bullet b-thread" aria-hidden="true">&rarr;</span>
             {{else}}
-                <span class="bullet b-note" title="note">&bull;</span>
+                <span class="bullet b-note" aria-hidden="true">&bull;</span>
             {{/has}}
         {{/if}}
 
         <div class="headline">
-            <div class="t">{{title}}</div>
+            <h3 class="t">{{#if featured}}<span class="sr-only">Signal: </span>{{else}}{{#has tag="#thread"}}<span class="sr-only">Threaded: </span>{{/has}}{{/if}}{{title}}</h3>
             {{#if custom_excerpt}}
                 <div class="d">{{custom_excerpt}}</div>
             {{else if excerpt}}
                 <div class="d">{{excerpt words="18"}}</div>
             {{/if}}
-            {{#has tag="hash-thread"}}
+            {{#has tag="#thread"}}
                 {{#primary_tag}}
-                    <div class="thread-sub"><span class="arrow">&rarr;</span> {{name}} thread</div>
+                    <div class="thread-sub"><span class="arrow" aria-hidden="true">&rarr;</span> {{name}} thread</div>
                 {{/primary_tag}}
             {{/has}}
         </div>

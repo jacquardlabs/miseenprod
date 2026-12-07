@@ -1,11 +1,9 @@
 <!DOCTYPE html>
 <html lang="{{@site.locale}}">
 <head>
-    <title>{{meta_title}}</title>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="HandheldFriendly" content="True">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{meta_title}}</title>
 
     <link rel="stylesheet" type="text/css" href="{{asset "css/style.css"}}">
     <link rel="stylesheet" type="text/css" href="{{asset "css/prism-ink.css"}}">
@@ -13,11 +11,12 @@
     {{ghost_head}}
 </head>
 <body class="{{body_class}}">
+<a class="skip-link" href="#content">Skip to content</a>
 <div class="site-wrapper">
 
     {{> header}}
 
-    <div class="site-content">
+    <div class="site-content" id="content" tabindex="-1">
         {{{body}}}
     </div>
 
@@ -25,9 +24,8 @@
 
 </div>
 
-{{!-- Prism.js for syntax highlighting — loaded async, no render blocking --}}
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js" defer></script>
+{{!-- Posts and pages add their scripts here (see partials/content-scripts.hbs) --}}
+{{{block "scripts"}}}
 
 {{ghost_foot}}
 </body>

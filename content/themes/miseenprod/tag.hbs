@@ -15,23 +15,11 @@
         {{/tag}}
 
         <section class="index">
+            <h2 class="sr-only">Entries</h2>
             {{#foreach posts}}
                 {{> post-card pageno=@number}}
             {{/foreach}}
         </section>
-
-        {{#if pagination.next}}
-            <nav class="pagination">
-                {{#if pagination.prev}}<a href="{{pagination.prev}}">&larr; Newer</a>{{else}}<span></span>{{/if}}
-                <span class="page-number">p. {{pagination.page}} / {{pagination.pages}}</span>
-                <a href="{{pagination.next}}">Older &rarr;</a>
-            </nav>
-        {{else if pagination.prev}}
-            <nav class="pagination">
-                <a href="{{pagination.prev}}">&larr; Newer</a>
-                <span class="page-number">p. {{pagination.page}} / {{pagination.pages}}</span>
-                <span></span>
-            </nav>
-        {{/if}}
+        {{pagination}}
     </div>
 </main>

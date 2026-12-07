@@ -1,0 +1,7 @@
+{{#match pages ">" 1}}
+<nav class="pagination" aria-label="Pagination">
+    {{#if prev}}<a href="{{page_url prev}}">&larr; Newer</a>{{else}}<span></span>{{/if}}
+    <span class="page-number">p. {{page}} / {{pages}}</span>
+    {{#if next}}<a href="{{page_url next}}">Older &rarr;</a>{{else}}<span></span>{{/if}}
+</nav>
+{{/match}}
