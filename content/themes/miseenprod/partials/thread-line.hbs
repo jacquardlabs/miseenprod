@@ -1,0 +1,4 @@
+{{!-- "RAG thread, part 2 of 4": position among posts sharing this primary tag and #thread. --}}
+{{#has tag="#thread"}}{{#if primary_tag}}
+<p class="mono-line thread-line">{{#if link}}<a href="{{primary_tag.url}}">{{/if}}{{primary_tag.name}} thread, part {{#get "posts" filter="tag:hash-thread+primary_tag:{{primary_tag.slug}}+published_at:<='{{published_at}}'" limit="1" fields="id"}}{{pagination.total}}{{/get}} of {{#get "posts" filter="tag:hash-thread+primary_tag:{{primary_tag.slug}}" limit="1" fields="id"}}{{pagination.total}}{{/get}}{{#if link}}</a>{{/if}}</p>
+{{/if}}{{/has}}

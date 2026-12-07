@@ -1,22 +1,24 @@
 <header class="site-header">
     <div class="container">
-        <div class="site-brand">
-            <a class="site-wordmark" href="{{@site.url}}">Mise en Prod</a>
-            <span class="site-vol">Vol. 001 &middot; {{date format="YYYY"}}</span>
+        <div class="row">
+            <div class="g">vol. 1</div>
+            <div class="c">
+                <a class="site-wordmark" href="{{@site.url}}">Mise en Prod</a>
+                <nav class="site-nav" aria-label="Primary">
+                    {{#foreach navigation}}
+                        <a href="{{url}}">{{label}}</a>
+                    {{/foreach}}
+                    <button type="button" data-ghost-search>Search</button>
+                    {{#if @site.members_enabled}}
+                        {{#if @member}}
+                            <a href="#/portal/account" data-portal="account">Account</a>
+                        {{else}}
+                            <a href="#/portal/signup" data-portal="signup">Subscribe</a>
+                        {{/if}}
+                    {{/if}}
+                    <a href="{{@site.url}}/rss/">RSS</a>
+                </nav>
+            </div>
         </div>
-        <nav class="site-nav" aria-label="Primary">
-            {{#foreach navigation}}
-                <a href="{{url}}">{{label}}</a>
-            {{/foreach}}
-            <button type="button" data-ghost-search>Search</button>
-            {{#if @site.members_enabled}}
-                {{#if @member}}
-                    <a href="#/portal/account" data-portal="account">Account</a>
-                {{else}}
-                    <a href="#/portal/signup" data-portal="signup">Subscribe</a>
-                {{/if}}
-            {{/if}}
-            <a href="{{@site.url}}/rss/">RSS</a>
-        </nav>
     </div>
 </header>

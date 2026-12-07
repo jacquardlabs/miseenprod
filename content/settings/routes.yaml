@@ -1,4 +1,12 @@
 routes:
+  /signals/:
+    controller: channel
+    filter: featured:true
+    template: signals
+  /threads/:
+    controller: channel
+    filter: tag:hash-thread
+    template: threads
 
 collections:
   /:

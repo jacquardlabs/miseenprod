@@ -1,33 +1,17 @@
-<a class="entry" href="{{url}}">
-    <div class="gutter"><span class="sr-only">Entry </span><span aria-hidden="true">p.</span>{{pageno}}</div>
-    <div class="row">
-        {{#if featured}}
-            <span class="bullet b-signal" aria-hidden="true">&#9733;</span>
-        {{else}}
-            {{#has tag="#thread"}}
-                <span class="bullet b-thread" aria-hidden="true">&rarr;</span>
-            {{else}}
-                <span class="bullet b-note" aria-hidden="true">&bull;</span>
-            {{/has}}
+<a class="row entry" href="{{url}}">
+    <div class="g">
+        {{> entry-number}}
+        {{#if featured}}<span class="bullet b-signal" aria-hidden="true">&#9733;</span>{{else}}{{#has tag="#thread"}}<span class="bullet b-thread" aria-hidden="true">&rarr;</span>{{else}}<span class="bullet b-note" aria-hidden="true">&bull;</span>{{/has}}{{/if}}<br>
+        <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMM D"}}<br>{{date format="YYYY"}}</time>
+    </div>
+    <div class="c">
+        <h3 class="t">{{#if start}}<span class="start-here">Start here: </span>{{/if}}{{#if featured}}<span class="sr-only">Signal: </span>{{else}}{{#has tag="#thread"}}<span class="sr-only">Threaded: </span>{{/has}}{{/if}}{{title}}</h3>
+        {{#if custom_excerpt}}
+            <p class="d">{{custom_excerpt}}</p>
+        {{else if excerpt}}
+            <p class="d">{{excerpt words="18"}}</p>
         {{/if}}
-
-        <div class="headline">
-            <h3 class="t">{{#if featured}}<span class="sr-only">Signal: </span>{{else}}{{#has tag="#thread"}}<span class="sr-only">Threaded: </span>{{/has}}{{/if}}{{title}}</h3>
-            {{#if custom_excerpt}}
-                <div class="d">{{custom_excerpt}}</div>
-            {{else if excerpt}}
-                <div class="d">{{excerpt words="18"}}</div>
-            {{/if}}
-            {{#has tag="#thread"}}
-                {{#primary_tag}}
-                    <div class="thread-sub"><span class="arrow" aria-hidden="true">&rarr;</span> {{name}} thread</div>
-                {{/primary_tag}}
-            {{/has}}
-        </div>
-
-        <div class="side">
-            {{#primary_tag}}<span class="tag">{{name}}</span>{{/primary_tag}}
-            <span class="date">{{date format="MM[·]DD"}}</span>
-        </div>
+        {{> thread-line}}
+        {{#has tag="#amended"}}<p class="mono-line amended-line">Amended</p>{{/has}}
     </div>
 </a>

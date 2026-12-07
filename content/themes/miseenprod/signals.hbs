@@ -1,0 +1,27 @@
+{{!< default}}
+
+<main>
+    <div class="container">
+        <header class="row list-header">
+            <div class="g"><span class="bullet b-signal" aria-hidden="true">&#9733;</span> {{plural pagination.total empty="no entries" singular="1 entry" plural="% entries"}}</div>
+            <div class="c prose-bg">
+                <h1 class="list-title">Signals</h1>
+                <p class="list-desc">The entries flagged as worth reading first.</p>
+            </div>
+        </header>
+
+        <section class="index">
+            <h2 class="sr-only">Entries</h2>
+            {{#foreach posts}}
+                {{> post-card}}
+            {{else}}
+                <div class="row">
+                    <div class="g"></div>
+                    <div class="c prose-bg"><p class="list-desc">Nothing here yet. <a href="{{@site.url}}">Go to the index</a>.</p></div>
+                </div>
+            {{/foreach}}
+        </section>
+
+        {{pagination}}
+    </div>
+</main>

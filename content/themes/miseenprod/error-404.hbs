@@ -2,8 +2,17 @@
 
 <main class="error-page">
     <div class="container">
-        <h1 class="error-code">404</h1>
-        <p class="error-message">Page not found</p>
-        <a class="error-link" href="{{@site.url}}">← Back to home</a>
+        <div class="row">
+            <div class="g">404</div>
+            <div class="c prose-bg">
+                <h1 class="error-title">That page isn't in this notebook.</h1>
+                <p class="error-message">The link may be old, or the entry may have moved. The newest entries are below, or <a href="{{@site.url}}">go to the index</a>.</p>
+            </div>
+        </div>
+        {{#get "posts" include="tags" limit="5" as |recent|}}
+            {{#foreach recent}}
+                {{> post-card}}
+            {{/foreach}}
+        {{/get}}
     </div>
 </main>
