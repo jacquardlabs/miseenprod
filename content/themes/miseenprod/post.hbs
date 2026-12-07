@@ -6,9 +6,9 @@
         <header class="article-header">
             <div class="article-flag">
                 {{#if featured}}
-                    <span class="glyph g-signal">&#9733;</span>
+                    <span class="glyph g-signal" aria-hidden="true">&#9733;</span><span class="sr-only">Signal: </span>
                 {{else}}
-                    <span class="glyph g-note">&bull;</span>
+                    <span class="glyph g-note" aria-hidden="true">&bull;</span>
                 {{/if}}
                 {{#primary_tag}}<a href="{{url}}">{{name}}</a>{{else}}Entry{{/primary_tag}}
             </div>
@@ -35,7 +35,7 @@
         {{/if}}
 
         {{!-- Threading: previous/next entries connect the log --}}
-        <nav class="post-nav">
+        <nav class="post-nav" aria-label="Previous and next entries">
             {{#prev_post}}
                 <div class="post-nav-item prev">
                     <span class="post-nav-label">&larr; previous entry</span>
@@ -56,3 +56,5 @@
     </div>
 </main>
 {{/post}}
+
+{{> content-scripts}}

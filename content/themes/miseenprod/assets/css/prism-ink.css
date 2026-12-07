@@ -4,9 +4,9 @@
 
 code[class*="language-"],
 pre[class*="language-"] {
-    color: #cfe3f0;
+    color: var(--code-text);
     background: none;
-    font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+    font-family: var(--font-mono);
     font-size: 0.8rem;
     text-align: left;
     white-space: pre;
@@ -21,7 +21,7 @@ pre[class*="language-"] {
     padding: 16px 18px;
     overflow: auto;
     border-radius: 5px;
-    background: #08202f;
+    background: var(--code-bg);
 }
 
 /* Inline language-tagged code (rare); plain inline <code> is styled in style.css */
@@ -36,7 +36,7 @@ pre[class*="language-"] {
 .token.prolog,
 .token.doctype,
 .token.cdata {
-    color: #6b869a;
+    color: #7892a6;
     font-style: italic;
 }
 
